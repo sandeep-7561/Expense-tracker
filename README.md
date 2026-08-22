@@ -1,13 +1,14 @@
 # Expense Tracker
 
-A simple and interactive **Expense Tracker** built with **Python and Streamlit**.
-This project allows users to record their income and expenses, track their current balance, filter transactions, and manage their transaction history.
+A simple and interactive Expense Tracker built with Python and Streamlit.
+
+This project allows users to record income and expenses, track their current balance, filter transactions, and manage transaction history using Streamlit Session State.
 
 ## Features
 
-* Add **Income** transactions
-* Add **Expense** transactions
-* Automatically calculate **current balance**
+* Add Income transactions
+* Add Expense transactions
+* Automatically calculate current balance
 * Categorize transactions
 * Add transaction descriptions
 * Store transaction date and time
@@ -19,52 +20,83 @@ This project allows users to record their income and expenses, track their curre
 * Delete the last transaction
 * Reset all transactions
 * View complete transaction history
-* Uses **Streamlit Session State** to maintain data during the session
-* View the complete Streamlit session state using an expandable section
+* Maintain transaction data using Streamlit Session State
+* View the complete Streamlit session state
 
 ## Tech Stack
 
-* **Python**
-* **Streamlit**
-* **Datetime**
-* **Streamlit Session State**
+* Python
+* Streamlit
+* uv
+* datetime
+* Streamlit Session State
 
 ## Project Structure
 
 ```text
-Expense-Tracker/
+exp. tracker/
 │
+├── .venv/
+├── screenshots/
+│   └── image.png
+│
+├── .gitignore
+├── .python-version
 ├── app.py
+├── pyproject.toml
 ├── README.md
-└── requirements.txt
+└── uv.lock
 ```
+
+### File and Folder Description
+
+| File / Folder     | Description                                       |
+| ----------------- | ------------------------------------------------- |
+| `app.py`          | Main Streamlit application                        |
+| `screenshots/`    | Project screenshots                               |
+| `.gitignore`      | Specifies files that should not be tracked by Git |
+| `.python-version` | Defines the Python version used by the project    |
+| `pyproject.toml`  | Project configuration and dependency information  |
+| `uv.lock`         | Locks the exact project dependencies and versions |
+| `.venv/`          | Local virtual environment                         |
+| `README.md`       | Project documentation                             |
 
 ## How It Works
 
 ### 1. Add Transaction
 
-The user selects:
+The user provides:
 
 * Transaction type
 * Category
 * Amount
 * Description
 
-After clicking **Add Transaction**, the transaction is stored in Streamlit's session state.
+After clicking the `Add Transaction` button, the transaction is stored in Streamlit Session State.
+
+Each transaction contains:
+
+* Date and time
+* Transaction type
+* Category
+* Amount
+* Description
 
 ### 2. Balance Calculation
 
-For an **Income**:
+When an Income transaction is added:
 
 ```text
 Balance = Balance + Amount
 ```
 
-For an **Expense**:
+When an Expense transaction is added:
 
 ```text
 Balance = Balance - Amount
 ```
+
+The current balance is automatically updated after every transaction.
 
 ### 3. Filter Transactions
 
@@ -76,98 +108,100 @@ Income
 Expense
 ```
 
-### 4. Delete Transaction
+The application displays only the transactions matching the selected filter.
 
-The **Delete Last Transaction** button removes the most recently added transaction and automatically adjusts the balance.
+### 4. Delete Last Transaction
 
-### 5. Reset Data
+The `Delete Last Transaction` button removes the most recently added transaction.
 
-The **Reset All** button clears:
+The balance is also automatically adjusted according to the deleted transaction.
+
+### 5. Reset All
+
+The `Reset All` button clears:
 
 * All transactions
 * Current balance
-* Previous session data
+* Last action
+
+The application then returns to its initial state.
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/expense-tracker.git
+git clone https://github.com/sandeep-7561/Expense-tracker.git
 ```
 
-Move into the project directory:
+### 2. Move Into the Project Directory
 
 ```bash
-cd expense-tracker
+cd Expense-tracker
 ```
 
-Install the required dependencies:
+### 3. Install Dependencies
+
+This project uses `uv` for Python project and dependency management.
+
+Install the project dependencies using:
 
 ```bash
-pip install streamlit
+uv sync
 ```
 
-Or, if you have a `requirements.txt` file:
-
-```bash
-pip install -r requirements.txt
-```
+The `uv.lock` file ensures that the project uses the locked dependency versions.
 
 ## Run the Application
 
-Run the following command:
+Run the Streamlit application with:
 
 ```bash
-streamlit run app.py
+uv run streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will start locally and can be opened in your web browser.
 
-##  Screenshot
+## Screenshot
 
-```markdown
-![Expense Tracker Screenshot](screenshorts\image.png)
-```
+![Expense Tracker Screenshot](screenshots/image.png)
 
 ## Concepts Practiced
 
-This project was created to practice important Python and Streamlit concepts:
+This project was created to practice the following Python and Streamlit concepts:
 
 * Variables
 * Lists
 * Dictionaries
 * Conditional statements
 * Loops
-* Functions / Streamlit components
-* Session State
 * User input handling
 * Data validation
 * Date and time handling
+* Streamlit UI components
+* Streamlit Session State
 * Dynamic UI updates
-* Basic CRUD-style operations
+* Basic transaction management
+* Git and GitHub
+* Python project and dependency management with uv
 
 ## Future Improvements
 
 Possible improvements for future versions:
 
-* Save transactions permanently using **SQLite**
+* Store transactions permanently using SQLite
 * Add expense charts and analytics
-* Filter transactions by date
+* Add date-based transaction filtering
 * Export transactions to CSV
 * Edit existing transactions
 * Add user authentication
-* Add dark/light theme customization
 * Add monthly and yearly expense reports
 * Add multiple payment methods
+* Add a database for persistent storage
 * Deploy the application online
 
-##  Author
+## Author
 
 **Sandeep**
 
-Built as a Python + Streamlit learning project.
-
----
-
-If you find this project useful, consider giving the repository a star!
+Built as a Python and Streamlit learning project.
